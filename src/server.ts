@@ -1,7 +1,7 @@
 import app from './app.js';
 import { initDB } from './config/db.js';
 
-const PORT = 8000;
+ const PORT = 8000;
 
 const startServer = async () => {
   await initDB();

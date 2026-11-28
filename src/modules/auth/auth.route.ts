@@ -5,6 +5,6 @@ import { signup } from "./auth.controller.js";
 const router = Router();
 
 router.post("/signup", signup);
-router.post("/login",);
+// router.post("/login",);
 
 export default router;

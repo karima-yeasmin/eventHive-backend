@@ -1,5 +1,6 @@
 import { pool } from '../../config/db.js';
 import bcrypt from "bcrypt"
+import { AppError } from '../../utils/AppError.js';
 
 export const findUserByEmail = async (email: string) => {
     const result = await pool.query(
@@ -22,7 +23,7 @@ export const signupUser = async (userData: {
     const existingUser = await findUserByEmail(userData.email);
 
     if (existingUser) {
-        throw new Error("Email already exists");
+        throw new AppError("Email already exists", 409);
     };
 
     const password = await hashedPassword(userData.password);

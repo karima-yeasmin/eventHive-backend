@@ -1,6 +1,8 @@
 import { pool } from '../../config/db.js';
 import bcrypt from "bcrypt"
 import { AppError } from '../../utils/AppError.js';
+import jwt from 'jsonwebtoken';
+import { env } from '../../config/env.js';
 
 export const findUserByEmail = async (email: string) => {
     const result = await pool.query(
@@ -35,4 +37,36 @@ export const signupUser = async (userData: {
     );
 
     return result.rows[0];
+};
+
+export const loginUser = async (userData: {
+    email: string;
+    password: string;
+}) => {
+    const existingUser = await findUserByEmail(userData.email);
+
+    if (!existingUser) {
+         throw new AppError("Invalid email or password", 401);
+    };
+
+    const isMatch = await bcrypt.compare(userData.password, existingUser.password)
+    if(!isMatch) {
+        throw new AppError("Invalid email or password", 401)
+    }
+
+    const token = jwt.sign(
+        {
+            id: existingUser.id,
+            role: existingUser.role
+        },
+        env.JWT_SECRET, {
+            expiresIn: "7d"
+        }
+    )
+    return {token, user: {
+        id: existingUser.id,
+        name: existingUser.name,
+        email: existingUser.email,
+        role: existingUser.role
+    }}
 };

@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import { catchAsync } from "../../utils/catchAsync.js";
-import { createEventService } from "./event.service.js";
+import { createEventService, getAllEventsService } from "./event.service.js";
 import { AppError } from "../../utils/AppError.js";
 
 export const createEvent = catchAsync(async (req: Request, res: Response) => {
@@ -16,8 +16,8 @@ export const createEvent = catchAsync(async (req: Request, res: Response) => {
 
   if (
     typeof req.body.total_seats !== "number" ||
-    req.body.price <= 0 ||
-    req.body.price !== "number" ||
+    req.body.total_seats <= 0 ||
+    typeof req.body.price !== "number" ||
     req.body.price < 0
   ) {
     throw new AppError("Invalid total seats or price", 400);
@@ -30,5 +30,17 @@ export const createEvent = catchAsync(async (req: Request, res: Response) => {
     success: true,
     message: "Event created successfully",
     data: event,
+  });
+});
+
+export const getAllEvents = catchAsync(async (req: Request, res: Response) => {
+  const search = req.query.search as string | undefined;
+
+  const events = await getAllEventsService(search);
+
+  res.status(200).json({
+    success: true,
+    message: "Events retrieved successfully",
+    data: events,
   });
 });

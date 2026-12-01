@@ -1,8 +1,9 @@
 import type { Request, Response } from "express";
 import { catchAsync } from "../../utils/catchAsync.js";
-import { createEventService, getAllEventsService } from "./event.service.js";
+import { createEventService, deleteEventService, getAllEventsService, getEventByIdService, updateEventService } from "./event.service.js";
 import { AppError } from "../../utils/AppError.js";
 
+// Event create
 export const createEvent = catchAsync(async (req: Request, res: Response) => {
   if (
     !req.body.title ||
@@ -33,6 +34,7 @@ export const createEvent = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+// All Event
 export const getAllEvents = catchAsync(async (req: Request, res: Response) => {
   const search = req.query.search as string | undefined;
 
@@ -42,5 +44,51 @@ export const getAllEvents = catchAsync(async (req: Request, res: Response) => {
     success: true,
     message: "Events retrieved successfully",
     data: events,
+  });
+});
+
+
+// Single Event create
+export const getEventById = catchAsync(async(req: Request, res: Response) =>{
+  const id = Number(req.params.id);
+
+  const event = await getEventByIdService(id);
+
+  if (!event) {
+    throw new AppError("Event not found", 404)
+  };
+
+  res.status(200).json({
+    success: true,
+    message: "Event retrieved successfully",
+    data: event,
+  });
+});       
+
+
+// updateEvent 
+export const updateEvent = catchAsync(async(req: Request, res: Response) => {
+  const id = Number(req.params.id);
+
+  const event = await updateEventService(id, req.body, req.user!.id);
+
+   res.status(200).json({
+    success: true,
+    message: "Event updated successfully",
+    data: event,
+  });
+});
+
+
+// Delete Event 
+export const deleteEvent = catchAsync(async(req: Request, res: Response)=> {
+  const id = Number(req.params.id);
+
+  const event = await deleteEventService(id, req.user!.id)
+
+  res.status(200).json({
+    success: true,
+    message: "Event deleted successfully",
+    data: event,
   });
 });

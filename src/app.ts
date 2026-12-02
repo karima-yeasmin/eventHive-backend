@@ -1,3 +1,4 @@
+import "./types/express.js";
 import express from "express";
 import authRouter from "./modules/auth/auth.route.js";
 import { errorMiddleware } from "./middleware/error.middleware.js";

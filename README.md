@@ -63,6 +63,18 @@ JWT_SECRET=your_jwt_secret
 JWT_EXPIRES_IN=your_expiry
 ```
 
+## Technical Interview Video
+
+I have completed the technical interview covering the following topics:
+
+1. JWT Authentication Flow
+2. Role-Based Authorization (RBAC)
+
+### Interview Video Links
+
+- [Interview Video 1](https://drive.google.com/file/d/1cRDucuXOPyGwStzrSeKgHTl1pRSuSuPe/view?usp=drive_link)
+- [Interview Video 2](https://drive.google.com/file/d/1LjwdxnwL44thOsumF0EO11ikoKRRkJYX/view?usp=sharing)
+
 ## Author
 
 Karima Yeasmin

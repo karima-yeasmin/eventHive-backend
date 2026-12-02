@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "main": "server.ts",
-"scripts": {
+ "scripts": {
   "start": "node dist/local.js",
   "dev": "tsx watch ./src/local.ts",
   "build": "tsup"
@@ -30,6 +30,7 @@
     "pg": "^8.23.1"
   },
   "allowScripts": {
-    "esbuild@0.28.2": true
+    "esbuild@0.28.2": true,
+    "bcrypt@6.0.0": true
   }
 }

@@ -20,7 +20,7 @@ export const signupUser = async (userData: {
     name: string;
     email: string;
     password: string;
-    role: string;
+    role: "attendee" | "organizer";
 }) => {
     const existingUser = await findUserByEmail(userData.email);
 
@@ -32,7 +32,7 @@ export const signupUser = async (userData: {
     const result = await pool.query(
         `INSERT INTO users (name, email, password, role)
         VALUES ($1, $2, $3, $4)
-        RETURNING id, name, email, role`,
+        RETURNING id, name, email, role, created_at, updated_at`,
         [userData.name, userData.email, password, userData.role]
     );
 

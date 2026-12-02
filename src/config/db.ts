@@ -12,7 +12,7 @@ export const initDB = async () => {
     await pool.query("SELECT 1");
     console.log("Database connected!");
   }catch (error){
-    console.log("Database connection failed!!", error);
+    console.error("Database connection failed!", error);
     throw error
   }
 };

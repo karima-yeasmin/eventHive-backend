@@ -66,8 +66,6 @@ export const getMyBookingsService = async (userId: number) => {
   const result = await pool.query(
     `SELECT
       b.id,
-      b.event_id,
-      b.attendee_id,
       b.tickets_booked,
       b.total_price,
       b.status,

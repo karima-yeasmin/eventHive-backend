@@ -11,8 +11,9 @@ export const createBooking = catchAsync(async (req: Request, res: Response) => {
   const { event_id, tickets_booked } = req.body;
 
   if (
-    typeof event_id !== "number" ||
-    typeof tickets_booked !== "number" ||
+    !Number.isInteger(event_id) ||
+    event_id <= 0 ||
+    !Number.isInteger(tickets_booked) ||
     tickets_booked <= 0
   ) {
     throw new AppError("Invalid booking data", 400);
